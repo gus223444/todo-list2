@@ -2,15 +2,11 @@ import React, { useState } from 'react'
 import './TodoItem.css'
 
 
-const toInputDate = (number) => {
-    const num = Number(number)
-    return `${num}`
-}
 const TodoItem = ({ id, isDone, content, number, onUpdate, onDelete }) => {
 
     const [isEdit, setIsEdit] = useState(false)
     const [editContent, setEditContent] = useState(content)
-    const [editnumber, setEditNumber] = useState(toInputDate(number))
+    const [editNumber, setEditNumber] = useState(number)
 
     const onChangeCheck = () => onUpdate(id, { isDone: !isDone })
 
@@ -20,7 +16,7 @@ const TodoItem = ({ id, isDone, content, number, onUpdate, onDelete }) => {
 
             onUpdate(id, {
                 content: editContent,
-                number: {editnumber}
+                number: Number(editNumber)
             })
         }
         setIsEdit(!isEdit)
@@ -45,14 +41,14 @@ const TodoItem = ({ id, isDone, content, number, onUpdate, onDelete }) => {
                         type="number"
                         className='date'
                         onChange={(e) => setEditNumber(e.target.value)}
-                        value={editnumber}/>
+                        value={editNumber}/>
 
                 </>
 
             ) : (
                 <>
                     <div className="content">{content}</div>
-                    <div className="date">0</div>
+                    <div className="date">{number}개</div>
                 </>
             )}
 

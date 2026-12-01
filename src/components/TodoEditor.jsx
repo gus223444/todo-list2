@@ -31,7 +31,7 @@ const TodoEditor = ({ onCreate }) => {
                 value={content}
                 onKeyDown={onKeyDown}
                 onChange={onChangeContent}
-                placeholder='새로운 Todo...' />
+                placeholder='새로운 목록' />
             <button onClick={onSubmit}>추가</button>
         </div>
     )
