@@ -3,25 +3,25 @@ import TodoEditor from "./components/TodoEditor"
 import TodoList from "./components/TodoList"
 import './App.css'
 import { useState, useRef } from "react"
-
 const mockData = [
+  
   {
     id: 0,
     isDone: false,
-    content: "React 공부하기",
-    Number:{count}
+    content: "대파",
+    number: Number()
   },
   {
     id: 1,
     isDone: false,
-    content: "운동하기",
-    Number:{count}
+    content: "양파",
+    number:  Number()
   },
   {
     id: 2,
     isDone: false,
-    content: "여행가기",
-    Number:{count}
+    content: "쪽파",
+    number:  Number()
   }
 ]
 
@@ -36,7 +36,7 @@ function App() {
       id: idRef.current++,
       isDone: false,
       content: content,
-      date: new Date().getTime()
+      number: Number()
     }
 
     setTodos([newTodo, ...todos])
