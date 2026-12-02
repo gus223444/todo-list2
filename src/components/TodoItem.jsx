@@ -1,20 +1,22 @@
 import React, { useState } from 'react'
 import './TodoItem.css'
+import { useTodoStore } from '../context/todo/TodoContext'
 
 
-const TodoItem = ({ id, isDone, content, number, onUpdate, onDelete }) => {
+const TodoItem = ({ id, isDone, content, number }) => {
+    const { updateTodo, deleteTodo, toggleTodo } = useTodoStore()
 
     const [isEdit, setIsEdit] = useState(false)
     const [editContent, setEditContent] = useState(content)
     const [editNumber, setEditNumber] = useState(number)
 
-    const onChangeCheck = () => onUpdate(id, { isDone: !isDone })
+    const onChangeCheck = () => toggleTodo(id)
 
     const onClickUpdate = () => {
         if (isEdit) {
             if (!editContent.trim()) return
 
-            onUpdate(id, {
+            updateTodo(id, {
                 content: editContent,
                 number: Number(editNumber)
             })
@@ -23,7 +25,7 @@ const TodoItem = ({ id, isDone, content, number, onUpdate, onDelete }) => {
     }
 
     const onClickDeleteButton = () => {
-        onDelete(id)
+        deleteTodo(id)
     }
 
     return (
@@ -40,8 +42,8 @@ const TodoItem = ({ id, isDone, content, number, onUpdate, onDelete }) => {
                     <input
                         type="number"
                         className='date'
-                        onChange={(e) => setEditNumber(e.target.value)}
-                        value={editNumber}/>
+                        value={editNumber}
+                        onChange={(e) => setEditNumber(e.target.value)} />
 
                 </>
 

@@ -6,14 +6,14 @@
 
 .TodoList>input {
     border: none;
-    border-bottom: 1px solid rgb(220, 220, 220);
+    border-bottom: 3px solid rgb(0, 0, 0);
     padding: 15px 0;
 
 }
 
 .TodoList>input:focus {
     outline: none;
-    border-bottom: 1px solid rgb(37, 147, 255);
+    border-bottom: 3px solid rgb(37, 147, 255);
 }
 
 .todos-wrapper {
