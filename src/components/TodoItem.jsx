@@ -1,11 +1,9 @@
-import { useState, type KeyboardEvent } from 'react'
+import React, { useState } from 'react'
 import './TodoItem.css'
-import type { Todo } from '../type'
 import { useTodoStore } from '../context/todo/TodoContext'
 
-type TodoItemProps = Todo
 
-const TodoItem = ({ id, isDone, content, number }: TodoItemProps) => {
+const TodoItem = ({ id, isDone, content, number }) => {
     const { updateTodo, deleteTodo, toggleTodo } = useTodoStore()
 
     const [isEdit, setIsEdit] = useState(false)
@@ -29,11 +27,6 @@ const TodoItem = ({ id, isDone, content, number }: TodoItemProps) => {
     const onClickDeleteButton = () => {
         deleteTodo(id)
     }
-    const onKeyupEnter = (e: KeyboardEvent<HTMLInputElement>) => {
-        if (e.key === 'Enter') {
-            onClickUpdate()
-        }
-    }
 
     return (
         <div className={`TodoItem ${isDone ? " isDone" : ""}`}>
@@ -44,21 +37,21 @@ const TodoItem = ({ id, isDone, content, number }: TodoItemProps) => {
                     <input
                         type="text"
                         className='content'
-                        onKeyUp={onKeyupEnter}
                         onChange={(e) => setEditContent(e.target.value)}
                         value={editContent} />
                     <input
                         type="number"
                         className='date'
                         value={editNumber}
-                        onChange={(e) => setEditNumber(e.target.value)} />
+                        onChange={(e) => setEditNumber(e.target.value)}
+                    />
 
                 </>
 
             ) : (
                 <>
                     <div className="content">{content}</div>
-                    <div className="date">{Number(number)}개</div>
+                    <div className="date">{number}개</div>
                 </>
             )}
 

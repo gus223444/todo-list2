@@ -1,11 +1,11 @@
-import { useEffect, useRef, useState, type KeyboardEvent } from 'react'
+import React, { useEffect, useRef, useState } from 'react'
 import './TodoEditor.css'
 import { useTodoStore } from '../context/todo/TodoContext'
 const TodoEditor = () => {
 
     const { createTodo } = useTodoStore()
     const [content, setContent] = useState('')
-    const inputRef = useRef<HTMLInputElement>(null)
+    const inputRef = useRef(null)
 
     useEffect(() => {
         inputRef.current?.focus()
@@ -19,7 +19,7 @@ const TodoEditor = () => {
 
     }
 
-    const onKeyDown = (e: KeyboardEvent<HTMLInputElement>) => {
+    const onKeyDown = (e) => {
         if (e.keyCode == 13) {
             onSubmit()
         }
