@@ -39,9 +39,15 @@
 .updateBtn {
     background-color: rgb(83, 180, 45);
 }
+.updateBtn:hover {
+    scale: calc(1.05);
+}
 
 .deleteBtn {
     background-color: rgb(219, 48, 48);
+}
+.deleteBtn:hover {
+    scale: calc(1.05);
 }
 
 .isDone .content,
