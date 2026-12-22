@@ -1,12 +1,15 @@
-import React, { createContext, useContext, useEffect, useReducer, useRef } from 'react'
+import { createContext, useContext, useEffect, useReducer, useRef, type ReactNode } from 'react'
+import type { Todo } from '../../type'
 import { ACTIONS } from './actions'
 import { mockData } from './mockData'
 import { todoReducer } from './reducer'
 import { loadTodos, saveTodos } from './storage'
-import { createTodoActions } from './useTodoActions'
-const TodoContext = createContext()
+import { createTodoActions, type TodoActions } from './useTodoActions'
 
-export const TodoProvider = ({ children }) => {
+type TodoStore = { todos: Todo[] } & TodoActions;
+const TodoContext = createContext<TodoStore | null>(null)
+
+export const TodoProvider = ({ children }: { children: ReactNode }) => {
     const [todos, dispatch] = useReducer(todoReducer, [])
     const idRef = useRef(3)
 
@@ -34,6 +37,7 @@ export const TodoProvider = ({ children }) => {
         </TodoContext.Provider>
     )
 }
+
 
 export const useTodoStore = () => {
     const v = useContext(TodoContext)

@@ -1,4 +1,4 @@
-import React, { useState, useMemo } from 'react'
+import { useState, useMemo } from 'react'
 import TodoItem from './TodoItem'
 import './TodoList.css'
 import { useTodoStore } from '../context/todo/TodoContext'
@@ -9,7 +9,7 @@ const TodoList = () => {
 
 
     const filteredTodos = useMemo(() => {
-        if (search == '') {
+        if (search === '') {
             return todos;
         }
         const q = search.toLowerCase()
@@ -22,7 +22,7 @@ const TodoList = () => {
     }, [todos, search])
     return (
         <div className='TodoList'>
-            <h4> 장보기 리스트 </h4>
+            <h4>Todo List </h4>
             <input type="text"
                 value={search}
                 onChange={(e) => setSearch(e.target.value)}

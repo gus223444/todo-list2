@@ -1,7 +1,8 @@
-import { ACTIONS } from "./actions";
+import type { Todo } from "../../type";
+import { ACTIONS, type TodoAction } from "./actions";
 
-export const todoReducer = (state, action) => {
-    console.log(action);
+export const todoReducer = (state:Todo[], action:TodoAction) => {
+    // console.log(action);
 
     switch (action.type) {
         case (ACTIONS.INIT):
@@ -10,7 +11,7 @@ export const todoReducer = (state, action) => {
             return [action.todo, ...state]
         case (ACTIONS.TOGGLE):
             return state.map((t) =>
-                t.id === action.id ? { ...t, isDone: !t.isDone } : t)
+                t.id === action.id ? { ...t,isDone:!t.isDone } : t)
         case ACTIONS.UPDATE:
             return state.map((t) => t.id === action.targetId ? { ...t, ...action.updates } : t)
         case (ACTIONS.DELETE):

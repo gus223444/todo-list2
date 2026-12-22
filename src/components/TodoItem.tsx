@@ -1,14 +1,23 @@
-import React, { useState } from 'react'
+import { useState, type KeyboardEvent } from 'react'
 import './TodoItem.css'
+import type { Todo } from '../type'
 import { useTodoStore } from '../context/todo/TodoContext'
 
+const toInputDate = (time: number): string => {
+    const d = new Date(time)
+    const mm = String(d.getMonth() + 1).padStart(2, '0')
+    const dd = String(d.getDate()).padStart(2, '0')
 
-const TodoItem = ({ id, isDone, content, number }) => {
+    return `${d.getFullYear()}-${mm}-${dd}`
+}
+type TodoItemProps = Todo
+
+const TodoItem = ({ id, isDone, content, date }: TodoItemProps) => {
     const { updateTodo, deleteTodo, toggleTodo } = useTodoStore()
 
     const [isEdit, setIsEdit] = useState(false)
     const [editContent, setEditContent] = useState(content)
-    const [editNumber, setEditNumber] = useState(number)
+    const [editDate, setEditDate] = useState(toInputDate(date))
 
     const onChangeCheck = () => toggleTodo(id)
 
@@ -18,7 +27,7 @@ const TodoItem = ({ id, isDone, content, number }) => {
 
             updateTodo(id, {
                 content: editContent,
-                number: Number(editNumber)
+                date: new Date(editDate).getTime()
             })
         }
         setIsEdit(!isEdit)
@@ -26,6 +35,11 @@ const TodoItem = ({ id, isDone, content, number }) => {
 
     const onClickDeleteButton = () => {
         deleteTodo(id)
+    }
+    const onKeyupEnter = (e: KeyboardEvent<HTMLInputElement>) => {
+        if (e.key === 'Enter') {
+            onClickUpdate()
+        }
     }
 
     return (
@@ -37,20 +51,22 @@ const TodoItem = ({ id, isDone, content, number }) => {
                     <input
                         type="text"
                         className='content'
+                        onKeyUp={onKeyupEnter}
                         onChange={(e) => setEditContent(e.target.value)}
                         value={editContent} />
                     <input
-                        type="number"
+                        type="date"
                         className='date'
-                        value={editNumber}
-                        onChange={(e) => setEditNumber(e.target.value)} />
+                        value={editDate}
+                        onChange={(e) => setEditDate(e.target.value)}
+                    />
 
                 </>
 
             ) : (
                 <>
                     <div className="content">{content}</div>
-                    <div className="date">{number}개</div>
+                    <div className="date">{new Date(date).toLocaleDateString()}</div>
                 </>
             )}
 
