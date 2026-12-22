@@ -2,7 +2,7 @@ export type Todo = {
     id: number;
     isDone: boolean;
     content: string;
-    date: number
+    number: number
 }
 
 export type TodoUpdate = Partial<Omit<Todo, "id">>

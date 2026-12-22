@@ -3,21 +3,14 @@ import './TodoItem.css'
 import type { Todo } from '../type'
 import { useTodoStore } from '../context/todo/TodoContext'
 
-const toInputDate = (time: number): string => {
-    const d = new Date(time)
-    const mm = String(d.getMonth() + 1).padStart(2, '0')
-    const dd = String(d.getDate()).padStart(2, '0')
-
-    return `${d.getFullYear()}-${mm}-${dd}`
-}
 type TodoItemProps = Todo
 
-const TodoItem = ({ id, isDone, content, date }: TodoItemProps) => {
+const TodoItem = ({ id, isDone, content, number }: TodoItemProps) => {
     const { updateTodo, deleteTodo, toggleTodo } = useTodoStore()
 
     const [isEdit, setIsEdit] = useState(false)
     const [editContent, setEditContent] = useState(content)
-    const [editDate, setEditDate] = useState(toInputDate(date))
+    const [editNumber, setEditNumber] = useState(number)
 
     const onChangeCheck = () => toggleTodo(id)
 
@@ -27,7 +20,7 @@ const TodoItem = ({ id, isDone, content, date }: TodoItemProps) => {
 
             updateTodo(id, {
                 content: editContent,
-                date: new Date(editDate).getTime()
+                number: Number(editNumber)
             })
         }
         setIsEdit(!isEdit)
@@ -55,18 +48,17 @@ const TodoItem = ({ id, isDone, content, date }: TodoItemProps) => {
                         onChange={(e) => setEditContent(e.target.value)}
                         value={editContent} />
                     <input
-                        type="date"
+                        type="number"
                         className='date'
-                        value={editDate}
-                        onChange={(e) => setEditDate(e.target.value)}
-                    />
+                        value={editNumber}
+                        onChange={(e) => setEditNumber(e.target.value)} />
 
                 </>
 
             ) : (
                 <>
                     <div className="content">{content}</div>
-                    <div className="date">{new Date(date).toLocaleDateString()}</div>
+                    <div className="date">{Number(number)}개</div>
                 </>
             )}
 

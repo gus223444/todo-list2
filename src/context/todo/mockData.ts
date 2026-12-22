@@ -3,19 +3,19 @@ export const mockData:Todo[] = [
     {
         id: 0,
         isDone: false,
-        content: "React 공부하기",
-        date: new Date().getTime()
+        content: "대파",
+        number: Number()
     },
     {
         id: 1,
         isDone: false,
-        content: "운동하기",
-        date: new Date().getTime()
+        content: "파",
+        number: Number()
     },
     {
         id: 2,
         isDone: false,
-        content: "여행가기",
-        date: new Date().getTime()
+        content: "양파",
+        number: Number()
     }
 ]

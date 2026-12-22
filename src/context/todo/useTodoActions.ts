@@ -23,7 +23,7 @@ export const createTodoActions = (
                 id: idRef.current++,
                 isDone: false,
                 content: text,
-                date: new Date().getTime()
+                number: Number()
 
             }
             dispatch({ type: ACTIONS.CREATE, todo })
