@@ -1,31 +1,30 @@
 import React, { useState } from 'react'
 import './TodoItem.css'
-import { useTodoStore } from '../context/todo/TodoContext'
 
 
-const TodoItem = ({ id, isDone, content, number }) => {
-    const { updateTodo, deleteTodo, toggleTodo } = useTodoStore()
+
+const TodoItem = ({ id, isDone, content, number, onUpdate, onDelete }) => {
 
     const [isEdit, setIsEdit] = useState(false)
     const [editContent, setEditContent] = useState(content)
     const [editNumber, setEditNumber] = useState(number)
 
-    const onChangeCheck = () => toggleTodo(id)
+    const onChangeCheck = () => onUpdate(id, { isDone: !isDone })
 
     const onClickUpdate = () => {
         if (isEdit) {
             if (!editContent.trim()) return
 
-            updateTodo(id, {
+            onUpdate(id, {
                 content: editContent,
-                number: Number(editNumber)
+                number:Number(editNumber)
             })
         }
         setIsEdit(!isEdit)
     }
 
     const onClickDeleteButton = () => {
-        deleteTodo(id)
+        onDelete(id)
     }
 
     return (

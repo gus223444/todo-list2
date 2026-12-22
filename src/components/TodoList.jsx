@@ -1,35 +1,36 @@
-import React, { useState, useMemo } from 'react'
+import React, { useState } from 'react'
 import TodoItem from './TodoItem'
 import './TodoList.css'
-import { useTodoStore } from '../context/todo/TodoContext'
 
-const TodoList = () => {
-    const { todos } = useTodoStore()
+const TodoList = ({ todos, onUpdate, onDelete }) => {
     const [search, setSearch] = useState('')
+    const onChangeSearch = (e) => {
+        setSearch(e.target.value)
 
+    }
 
-    const filteredTodos = useMemo(() => {
+    const filteredData = () => {
         if (search == '') {
             return todos;
         }
-        const q = search.toLowerCase()
 
         return todos.filter((todo) =>
             todo.content
                 .toLowerCase()
-                .includes(q)
+                .includes(search.toLowerCase())
         )
-    }, [todos, search])
+    }
+    const filteredTodos = filteredData()
     return (
         <div className='TodoList'>
-            <h4>Todo List </h4>
+            <h4>장보기 리스트</h4>
             <input type="text"
                 value={search}
-                onChange={(e) => setSearch(e.target.value)}
+                onChange={onChangeSearch}
                 placeholder='검색어를 입력하세요' />
             <div className="todos-wrapper">
                 {filteredTodos.map((todo) => (
-                    <TodoItem key={todo.id} {...todo} />
+                    <TodoItem key={todo.id} {...todo} onUpdate={onUpdate} onDelete={onDelete} />
                 ))}
             </div>
         </div>
