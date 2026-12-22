@@ -10,7 +10,7 @@ const TodoItem = ({ id, isDone, content, number }: TodoItemProps) => {
 
     const [isEdit, setIsEdit] = useState(false)
     const [editContent, setEditContent] = useState(content)
-    const [editNumber, setEditNumber] = useState(number)
+    const [editNumber, setEditNumber] = useState('')
 
     const onChangeCheck = () => toggleTodo(id)
 
